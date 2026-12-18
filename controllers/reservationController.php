@@ -4,11 +4,53 @@ declare(strict_types=1);
 
 namespace Controllers;
 
+use DateTimeImmutable;
 use Flight;
 use PDO;
 
 class ReservationController
 {
+    public function checkPremierJour(string $premierDate, string $dateJour): array
+    {
+        $debut = trim($premierDate);
+        $aujourdhui = trim($dateJour);
+
+        if ($debut === '' || $aujourdhui === '') {
+            return [
+                'valide' => false,
+                'erreur' => 'R2 : veuillez renseigner le premier jour et la date du jour.',
+            ];
+        }
+
+        $dtDebut = DateTimeImmutable::createFromFormat('!Y-m-d', $debut);
+        $dtJour = DateTimeImmutable::createFromFormat('!Y-m-d', $aujourdhui);
+
+        if (
+            $dtDebut === false || $dtDebut->format('Y-m-d') !== $debut
+            || $dtJour === false || $dtJour->format('Y-m-d') !== $aujourdhui
+        ) {
+            return [
+                'valide' => false,
+                'erreur' => 'R2 : date invalide.',
+            ];
+        }
+
+        $joursDebut = intdiv($dtDebut->getTimestamp(), 86400);
+        $joursJour = intdiv($dtJour->getTimestamp(), 86400);
+
+        if (($joursDebut - $joursJour) < 2) {
+            return [
+                'valide' => false,
+                'erreur' => 'R2 : le premier jour doit être au moins 2 jours après la date du jour.',
+            ];
+        }
+
+        return [
+            'valide' => true,
+            'erreur' => null,
+        ];
+    }
+
     public function checkNomCouvert(string $nom, string $nbCouvert): array
     {
         $nomNettoye = trim($nom);
@@ -76,39 +118,80 @@ class ReservationController
     {
         $data = Flight::request()->data;
 
-        $nom = (string) ($data['client'] ?? '');
-        $nbCouvert = (string) ($data['couverts'] ?? '');
-        $menu = (string) ($data['menu'] ?? '');
-
-        $dateDebut = (String) $data->date_debut;
-        $dateFin = (String) $data->date_fin;
-        $difference = $this->differenceDate($dateDebut, $dateFin);
-
-        $res = $this->checkNomCouvert($nom, $nbCouvert);
-        if (!$res['valide']) {
-            echo $res['erreur'];
-            return;
+        $saisie = [
+            'client' => (string) ($data['client'] ?? ''),
+            'menu' => (string) ($data['menu'] ?? ''),
+            'couverts' => (string) ($data['couverts'] ?? ''),
+            'date_debut' => (string) ($data['date_debut'] ?? ''),
+            'date_fin' => (string) ($data['date_fin'] ?? ''),
+        ];
+        $dateJour = trim((string) ($data['date_jour'] ?? '2026-03-02'));
+        if ($dateJour === '') {
+            $dateJour = '2026-03-02';
         }
 
         /** @var PDO $pdo */
         $pdo = Flight::get('db');
-        if (!$this->menuExiste($pdo, $menu)) {
-            echo 'Menu introuvable.';
+
+        $resNomCouvert = $this->checkNomCouvert($saisie['client'], $saisie['couverts']);
+        if (!$resNomCouvert['valide']) {
+            Flight::render('validation', [
+                'message' => $resNomCouvert['erreur'],
+                'type' => 'erreur',
+                'saisie' => $saisie,
+                'date_jour' => $dateJour,
+            ]);
             return;
         }
 
-        if($difference > 5)
-        {
-            echo 'reservation refusee c.est a' . $difference . ' jours ';
+        if (!$this->menuExiste($pdo, $saisie['menu'])) {
+            Flight::render('validation', [
+                'message' => 'R1 : menu introuvable.',
+                'type' => 'erreur',
+                'saisie' => $saisie,
+                'date_jour' => $dateJour,
+            ]);
             return;
         }
 
-        if($difference == 0)
-        {
-            echo 'Reservation fait une seul journer';
+        $resPremierJour = $this->checkPremierJour($saisie['date_debut'], $dateJour);
+        if (!$resPremierJour['valide']) {
+            Flight::render('validation', [
+                'message' => $resPremierJour['erreur'],
+                'type' => 'erreur',
+                'saisie' => $saisie,
+                'date_jour' => $dateJour,
+            ]);
             return;
         }
 
-        Flight::render('validation');
+        $difference = $this->differenceDate($saisie['date_debut'], $saisie['date_fin']);
+
+        if ($difference > 5) {
+            Flight::render('validation', [
+                'message' => 'reservation refusee c.est a' . $difference . ' jours ',
+                'type' => 'erreur',
+                'saisie' => $saisie,
+                'date_jour' => $dateJour,
+            ]);
+            return;
+        }
+
+        if ($difference == 0) {
+            Flight::render('validation', [
+                'message' => 'Reservation fait une seul journer',
+                'type' => 'succes',
+                'saisie' => $saisie,
+                'date_jour' => $dateJour,
+            ]);
+            return;
+        }
+
+        Flight::render('validation', [
+            'message' => 'Réservation valide.',
+            'type' => 'succes',
+            'saisie' => $saisie,
+            'date_jour' => $dateJour,
+        ]);
     }
 }

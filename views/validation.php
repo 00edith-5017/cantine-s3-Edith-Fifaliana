@@ -6,6 +6,11 @@
     <title>Document</title>
 </head>
 <body>
-    ok
+    <?php
+
+
+if (($type ?? '') === 'erreur' && !empty($message)): ?>
+<p><?= htmlspecialchars((string) $message, ENT_QUOTES, 'UTF-8') ?></p>
+<?php endif; ?>
 </body>
 </html>
