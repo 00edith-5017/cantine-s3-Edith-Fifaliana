@@ -50,7 +50,7 @@ class ReservationController
             'erreur' => null,
         ];
     }
-    public function getMontantR5(
+   public function getMontantR5(
         PDO $pdo,
         int $nbCouvert,
         string $codeMenu,
@@ -79,13 +79,16 @@ class ReservationController
 
         $ecart = intdiv($dtPremier->getTimestamp(), 86400) - intdiv($dtJour->getTimestamp(), 86400);
 
-        if ($ecart >= 2 && $ecart <= 4) {
-            return (int) round($prixBase * 1.10);
+        $montant = ($ecart >= 2 && $ecart <= 4)
+            ? (int) round($prixBase * 1.10)
+            : $prixBase;
+
+        if ($repas >= 100) {
+            $montant = (int) round($montant * 0.90);
         }
 
-        return $prixBase;
+        return $montant;
     }
-
     public function checkNomCouvert(string $nom, string $nbCouvert): array
     {
         $nomNettoye = trim($nom);
