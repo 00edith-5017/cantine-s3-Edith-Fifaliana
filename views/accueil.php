@@ -1,3 +1,4 @@
+<?php ob_start(); ?>
 <?php
 /**
  * Page unique de la cantine (fournie dans le projet de départ).
@@ -57,7 +58,7 @@ $dateJour = $dateJour ?? '2026-03-02';
     <h2>Réserver des repas</h2>
     <form class="reserver" method="post" action="/reserver">
         <label>Nom du client
-            <input type="text" name="client" value="<?= $e($saisie['client'] ?? '') ?>">
+            <input type="text" name="client" value="Rakoto">
         </label>
         <label>Menu
             <select name="menu">
@@ -69,7 +70,7 @@ $dateJour = $dateJour ?? '2026-03-02';
             </select>
         </label>
         <label>Couverts par jour
-            <input type="text" name="couverts" value="<?= $e($saisie['couverts'] ?? '') ?>">
+            <input type="text" name="couverts" value="51">
         </label>
         <label>Premier jour (AAAA-MM-JJ)
             <input type="text" name="date_debut" value="<?= $e($saisie['date_debut'] ?? '') ?>" placeholder="2026-04-10">

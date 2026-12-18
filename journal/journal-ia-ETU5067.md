@@ -2,8 +2,8 @@
 
 > **Exemple fictif.** Chaque usage est déclaré, vérifié, et la décision est justifiée.
 
-- **Nom et prénom** : Rakotoarisoa Tahina
-- **Numéro d'étudiant** : ETU1042
+- **Nom et prénom** : Harison Mitia Fifaliana
+- **Numéro d'étudiant** : ETU5067
 
 ## Usages de l'IA
 
