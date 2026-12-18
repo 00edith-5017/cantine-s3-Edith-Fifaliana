@@ -9,9 +9,9 @@
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | 2026-12-21 14:18 | Claude | Explique `SUM` et `COALESCE` en SQLite avec un exemple | **Gardée.** Explication claire. J'ai écrit moi-même la requête sur ma table `reservations`. | Essai de la requête dans le navigateur avec le cas N1-19 : le jour du 2026-03-11 donne 110 couverts | 5fa09c3 |
-| 2 | 2026-12-21 14:44 | Claude | Que signifient les lignes `<<<<<<<` et `=======` dans un fichier après `git pull` ? | **Gardée.** Explication du contenu de chaque côté du conflit. J'ai résolu le conflit moi-même avec Tahina dans `public/index.php`. | Page rechargée après la résolution : formulaire et liste visibles | 71d3e8a |
-| 3 | 2026-12-21 15:22 | ChatGPT | Écris le calcul de 10 % et l'arrondi à la centaine supérieure en PHP, avec des entiers | **Modifiée.** La réponse utilisait `intdiv($montant, 100) * 100`, qui arrondit vers le **bas** (4 950 devient 4 900). J'ai changé en `intdiv($montant + 99, 100) * 100`. La partie sur le pourcentage avec `intdiv` est restée. | N2-05 : montant attendu 5 000 Ar. Avant : 4 900 Ar. Après : 5 000 Ar. N2-08 et N2-09 aussi corrects. | a47c3e9 |
+| 1 | 2026-12-18 14: | Google | Demande d'une methode en php qui calcul la difference entre 2 date | **Modifiee.** J'ai adapte la date a calculer selon la valeur du champ date_debut et date_fin. | Essai de la fonction dans reservationController.php | 287c5cc |
+| 2 | 2026-12-18 16:39 | Google | Explication de la fonction du PDO dans Flight | **gardee.** C'etait pour voir ce qui ne marchait pas avec mon controller. | Avec la table reservations | 287c5cc |
+
 
 ## Bilan personnel
 
