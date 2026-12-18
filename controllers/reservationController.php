@@ -50,6 +50,41 @@ class ReservationController
             'erreur' => null,
         ];
     }
+    public function getMontantR5(
+        PDO $pdo,
+        int $nbCouvert,
+        string $codeMenu,
+        string $datePremier,
+        string $dateDernier,
+        string $dateAujourdhui
+    ): int {
+        $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = :code LIMIT 1');
+        $stmt->execute(['code' => trim($codeMenu)]);
+        $prixUnitaire = $stmt->fetchColumn();
+
+        if ($prixUnitaire === false) {
+            throw new RuntimeException('R5 : menu introuvable pour le calcul du montant.');
+        }
+
+        $nbJours = $this->differenceDate($datePremier, $dateDernier);
+        $repas = $nbCouvert * $nbJours;
+        $prixBase = $repas * (int) $prixUnitaire;
+
+        $dtPremier = DateTimeImmutable::createFromFormat('!Y-m-d', trim($datePremier));
+        $dtJour = DateTimeImmutable::createFromFormat('!Y-m-d', trim($dateAujourdhui));
+
+        if ($dtPremier === false || $dtJour === false) {
+            throw new RuntimeException('R5 : dates invalides pour le calcul de l’écart.');
+        }
+
+        $ecart = intdiv($dtPremier->getTimestamp(), 86400) - intdiv($dtJour->getTimestamp(), 86400);
+
+        if ($ecart >= 2 && $ecart <= 4) {
+            return (int) round($prixBase * 1.10);
+        }
+
+        return $prixBase;
+    }
 
     public function checkNomCouvert(string $nom, string $nbCouvert): array
     {
@@ -167,9 +202,9 @@ class ReservationController
 
         $difference = $this->differenceDate($saisie['date_debut'], $saisie['date_fin']);
 
-        if ($difference > 5) {
+     if ($difference > 5) {
             Flight::render('validation', [
-                'message' => 'reservation refusee c.est a' . $difference . ' jours ',
+                'message' => 'R3 : réservation refusée, elle dure ' . $difference . ' jours.',
                 'type' => 'erreur',
                 'saisie' => $saisie,
                 'date_jour' => $dateJour,
@@ -177,7 +212,25 @@ class ReservationController
             return;
         }
 
-        if ($difference == 0) {
+        try {
+            $montant = $this->getMontantR5(
+                $pdo,
+                $resNomCouvert['couverts'],
+                $saisie['menu'],
+                $saisie['date_debut'],
+                $saisie['date_fin'],
+                $dateJour
+            );
+        } catch (RuntimeException $e) {
+            Flight::render('validation', [
+                'message' => $e->getMessage(),
+                'type' => 'erreur',
+                'saisie' => $saisie,
+                'date_jour' => $dateJour,
+            ]);
+            return;
+        }
+             if ($difference == 0) {
             Flight::render('validation', [
                 'message' => 'Reservation fait une seul journer',
                 'type' => 'succes',
@@ -187,11 +240,19 @@ class ReservationController
             return;
         }
 
+        $message = $difference === 1
+            ? 'Réservation valide (1 journée).'
+            : 'Réservation valide.';
+
         Flight::render('validation', [
-            'message' => 'Réservation valide.',
+            'message' => $message,
             'type' => 'succes',
+            'montant' => $montant,
             'saisie' => $saisie,
             'date_jour' => $dateJour,
         ]);
+
+   
+
     }
 }

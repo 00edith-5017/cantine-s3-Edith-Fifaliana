@@ -6,11 +6,18 @@
     <title>Document</title>
 </head>
 <body>
-    <?php
+<?php
 
-
-if (($type ?? '') === 'erreur' && !empty($message)): ?>
-<p><?= htmlspecialchars((string) $message, ENT_QUOTES, 'UTF-8') ?></p>
+$e = static fn ($val): string => htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8');
+$message = $message ?? '';
+$type = $type ?? '';
+$montant = $montant ?? null;
+?>
+<?php if ($message !== ''): ?>
+<p><?= $e($message) ?></p>
+<?php endif; ?>
+<?php if ($type === 'succes' && $montant !== null): ?>
+<p><?= $e(number_format((int) $montant, 0, '', ' ')) ?> Ar</p>
 <?php endif; ?>
 </body>
 </html>

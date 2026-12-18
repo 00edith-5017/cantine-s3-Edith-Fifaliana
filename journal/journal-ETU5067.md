@@ -18,7 +18,7 @@
 | 2026-12-18 15:05 | T3 R3 -Délai de préparation| d1e84c6 | N1-11 | Fifaliana a refait N1-11 et N1-10 : refusés avec R2 |
 | 2026-12-21 14:42 | T4 : jeux d'essai du niveau 1 sur le code de Miora (R3 et R4) | 5a0c9e7 | N1-15 à N1-24 : tout réussi sauf N1-22 (refusé à tort) | J'ai expliqué le problème à Miora : les réservations annulées étaient comptées. Elle a corrigé en 71d3e8a (voir son journal). |
 | 2026-12-21 14:50 | Journal du niveau 1 et étiquette `niveau-1` | e2c58a4 | N1-01 à N1-24 : les 24 cas réussis après correction | Étiquette posée sur ce commit et poussée |
-| 2026-12-21 15:10 | T6 : route `POST /annuler/@id` et R8 (trois paliers, statut, refus) | 6d9e0b2 | N2-10 à N2-16, N2-18, N2-19 | Relu par Miora : elle a testé N2-17 (réservation déjà commencée) : l'annulation était acceptée. |
+| 2026-12-21 15:10 | T5 : Prix de base et majoration express | 6d9e0b2 | Tester fifaliana , montant bien|
 | 2026-12-21 15:45 | T6 (correction) : écart négatif refusé avec R8 | 0f2b6c8 | N2-17 | Miora a relancé les 10 cas d'annulation : tous OK |
 | 2026-12-21 15:50 | T7 : jeux d'essai du niveau 2 sur le code de Miora (R5 à R7) | 4b7e913 | N2-01 à N2-09 : tout réussi après sa correction de l'arrondi | Voir le journal de Miora pour la correction a47c3e9 |
 | 2026-12-21 16:05 | T8 : journaux, réponses dans `NOTES.md`, étiquette `niveau-2` | f09a7d6 | Les 43 cas relus une dernière fois | Dépôt vérifié en navigation privée avec Miora : étiquettes et dossier `journal/` visibles |

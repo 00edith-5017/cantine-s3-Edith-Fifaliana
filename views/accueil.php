@@ -70,7 +70,7 @@ $dateJour = $dateJour ?? '2026-03-02';
             </select>
         </label>
         <label>Couverts par jour
-            <input type="text" name="couverts" value="51">
+            <input type="text" name="couverts" value="50">
         </label>
         <label>Premier jour (AAAA-MM-JJ)
             <input type="date" name="date_debut" value="<?= $e($saisie['date_debut'] ?? '') ?>" placeholder="2026-04-10">
