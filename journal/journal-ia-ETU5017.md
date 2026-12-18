@@ -2,8 +2,8 @@
 
 > **Exemple fictif.**
 
-- **Nom et prénom** : Andrianaivo Miora
-- **Numéro d'étudiant** : ETU1057
+- **Nom et prénom** : VICTOR Edith
+- **Numéro d'étudiant** : ETU5017
 
 ## Usages de l'IA
 

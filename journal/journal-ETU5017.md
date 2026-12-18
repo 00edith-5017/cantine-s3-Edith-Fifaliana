@@ -2,17 +2,17 @@
 
 > **Exemple fictif**, rempli pour montrer le niveau attendu. Les noms, les numéros et les hash sont inventés.
 
-- **Nom et prénom** : Andrianaivo Miora
+- **Nom et prénom** : VICTOR Edith
 - **Numéro d'étudiant** : ETU1057
-- **Rôle dans le binôme** : B
-- **Dépôt** : https://github.com/tahina-r/cantine-s3-rakotoarisoa-andrianaivo
-- **Binôme** : Rakotoarisoa Tahina (ETU1042)
+- **Rôle dans le binôme** : A
+- **Dépôt** : git@github.com:00edith-5017/cantine-5067-5017.git
+- **Binôme** : HARISON Mitia Fifaliana (ETU5067)
 
 ## Journal des tâches
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-21 13:40 | Clone du dépôt, `composer install`, `php bin/init-db.php`, page affichée | 3e7a1b0 | Page d'accueil affichée | Lecture du premier commit « Projet de départ » en ligne avec Tahina |
+| 2026-12-18 15:00 | Clone du dépôt `disponibilite R1`, gestion de la regle 2 | 3e7a1b0 | Page d'accueil affichée | Lecture du commit « disponibilite R1 » en ligne avec Fifaliana |
 | 2026-12-21 14:09 | Relecture de T1 de Tahina (route de réservation) | 9c41f2d | N1-09, N1-17 | J'ai signalé `date('Y-m-d')` : la date du jour doit venir du formulaire. Corrigé par Tahina. |
 | 2026-12-21 14:30 | T3 : R3 (délai de 2 jours) et R4 (disponibilité jour par jour), fichier `src/Disponibilite.php` | 5fa09c3 | N1-15, N1-16, N1-17, N1-18, N1-19, N1-20, N1-21 | Relu par Tahina : elle a testé N1-22, qui a échoué |
 | 2026-12-21 14:37 | Relecture de T2 de Tahina (R1 et R2) | b82d7e5 | N1-11 : `2026-02-30` accepté à tort | Remarque transmise à Tahina, corrigée en d1e84c6 |

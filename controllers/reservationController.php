@@ -61,6 +61,17 @@ class ReservationController
         return $stmt->fetchColumn() !== false;
     }
 
+    public function differenceDate(String $dateDebut, String $dateFin): int
+    {
+        $d1 = new \DateTime($dateDebut);
+        $d2 = new \DateTime($dateFin);
+        if($d2 < $d1)
+        {
+            throw Exception("la date de fin doit etre apres la date de debut...");
+        }
+        return $d1->diff($d2)->days + 1;
+    }
+
     public function checkReservation(): void
     {
         $data = Flight::request()->data;
@@ -68,6 +79,10 @@ class ReservationController
         $nom = (string) ($data['client'] ?? '');
         $nbCouvert = (string) ($data['couverts'] ?? '');
         $menu = (string) ($data['menu'] ?? '');
+
+        $dateDebut = (String) $data->date_debut;
+        $dateFin = (String) $data->date_fin;
+        $difference = $this->differenceDate($dateDebut, $dateFin);
 
         $res = $this->checkNomCouvert($nom, $nbCouvert);
         if (!$res['valide']) {
@@ -79,6 +94,18 @@ class ReservationController
         $pdo = Flight::get('db');
         if (!$this->menuExiste($pdo, $menu)) {
             echo 'Menu introuvable.';
+            return;
+        }
+
+        if($difference > 5)
+        {
+            echo 'reservation refusee c.est a' . $difference . ' jours ';
+            return;
+        }
+
+        if($difference == 0)
+        {
+            echo 'Reservation fait une seul journer';
             return;
         }
 
