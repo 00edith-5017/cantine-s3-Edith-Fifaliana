@@ -10,7 +10,7 @@
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-18 14: | Google | Demande d'une methode en php qui calcul la difference entre 2 date | **Modifiee.** J'ai adapte la date a calculer selon la valeur du champ date_debut et date_fin. | Essai de la fonction dans reservationController.php | 287c5cc |
-| 2 | 2026-12-18 16:39 | Google | Explication de la fonction du PDO dans Flight | **gardee.** C'etait pour voir ce qui ne marchait pas avec mon controller. | Avec la table reservations | 287c5cc |
+| 2 | 2026-12-18 16:39 | Google | Explication de la fonction du PDO dans Flight | **gardee.** C'etait pour voir ce qui ne marchait pas avec mon controller. | Avec la table reservations | c7c8fb3 |
 
 
 ## Bilan personnel

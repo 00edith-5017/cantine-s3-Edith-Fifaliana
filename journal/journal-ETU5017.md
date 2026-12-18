@@ -13,7 +13,7 @@
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 2026-12-18 13:40 | Clone du dépôt `disponibilite R1`, gestion de la regle 2 | 287c5cc | Page d'accueil affichée | Lecture du commit « disponibilite R1 » en ligne avec Fifaliana |
-| 2026-12-18 15:40 | gestion de la tache 4(disponibilite) | 9c41f2d | refusee | J'ai du relire le fichier accueil.php pour avoir le name des champs sinon ca afficher une erreur |
+| 2026-12-18 15:40 | gestion de la tache 4(disponibilite) | c7c8fb3 | refusee | J'ai du relire le fichier accueil.php pour avoir le name des champs sinon ca afficher une erreur |
 
 ## Difficultés rencontrées
 
